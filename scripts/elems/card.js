@@ -20,7 +20,8 @@ function init() {
                 "tagline",
                 "preview",
                 "img-class",
-                "srcset"
+                "srcset",
+                "date"
             ];
         }
 
@@ -58,6 +59,7 @@ function init() {
             const taglineEl = card.querySelector("b");
             const previewSpan = card.querySelector("[data-preview]");
             const readMoreLink = card.querySelector("[data-readmore-link]");
+            const dateEl = card.querySelector("[data-date]");
 
             const title = this.getAttribute("title") ?? "";
             const href = this.getAttribute("href") ?? "#";
@@ -67,6 +69,7 @@ function init() {
             const preview = this.getAttribute("preview") ?? "";
             const imgClass = this.getAttribute("img-class") ?? "";
             const srcset = this.getAttribute("srcset") ?? "";
+            const dateAttr = this.getAttribute("date") ?? "";
 
             titleLink.textContent = title;
             titleLink.href = href;
@@ -82,6 +85,28 @@ function init() {
             taglineEl.textContent = tagline;
 
             previewSpan.textContent = preview;
+
+            if (dateAttr) {
+                const parsedDate = new Date(dateAttr);
+                if (!Number.isNaN(parsedDate.getTime())) {
+                    dateEl.dateTime = parsedDate.toISOString();
+                    dateEl.textContent = parsedDate.toLocaleDateString(void 0, {
+                        year: "numeric",
+                        month: "long",
+                        day: "numeric"
+                    });
+                    dateEl.hidden = false;
+                } else {
+                    console.warn(`project-card: Invalid date attribute "${dateAttr}"`);
+                    dateEl.textContent = dateAttr;
+                    dateEl.removeAttribute("datetime");
+                    dateEl.hidden = false;
+                }
+            } else {
+                dateEl.textContent = "";
+                dateEl.removeAttribute("datetime");
+                dateEl.hidden = true;
+            }
         }
     }
 

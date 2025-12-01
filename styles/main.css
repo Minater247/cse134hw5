@@ -286,6 +286,13 @@ card-element h2 {
     font-size: 2rem;
 }
 
+card-element time {
+    display: block;
+    margin: 0 0 0.25rem 0;
+    font-size: 1rem;
+    color: var(--text-color-subtext);
+}
+
 card-element b {
     font-size: 1.2rem;
 }
