@@ -44,4 +44,6 @@
             <small>&copy; Nathan Reed, 2025</small>
         </footer>
     </body>
+    
+    <script src="/scripts/theme-toggle.js"></script>
 </html>
