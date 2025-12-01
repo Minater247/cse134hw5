@@ -1,0 +1,102 @@
+@import "main.css";
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    align-items: center;
+
+    padding: var(--pad-y) calc(2 * var(--pad-x));
+    text-align: center;
+}
+
+h1 {
+    font-size: 3rem;
+}
+
+p {
+    font-size: 1.5rem;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    font-size: 1.5rem;
+    width: 50vw;
+}
+
+form > input {
+    width: 100%;
+    font-size: 1rem;
+    padding: 0.5em;
+}
+
+form > input[type="submit"] {
+    border-radius: var(--border-radius);
+    background-color: var(--card-color);
+    color: var(--text-color);
+    font-size: 1.25em;
+}
+
+form textarea {
+    height: calc(24 * 2ch);
+}
+
+label {
+    display: block;
+    text-align: left;
+}
+
+form output[name="error"],
+form output[name="info"] {
+    display: block;
+    min-height: 1.5rem;
+    margin-top: 0.25rem;
+    text-align: left;
+}
+
+form output[name="error"] {
+    color: var(--error-color);
+    font-weight: 600;
+}
+
+form output[name="info"] {
+    color: var(--info-color);
+}
+
+@media (max-width: 1000px) {
+    form {
+        width: 80dvw;
+    }
+    
+    /* Disable this current page's navbar entry */
+    header nav a:nth-child(5) {
+        display: none;
+    }
+}
+
+
+
+
+
+
+
+.input-flash {
+    animation: input-flash 0.2s ease;
+}
+
+@keyframes input-flash {
+    0%,
+    100% {
+        box-shadow: none;
+    }
+    50% {
+        box-shadow: 0 0 0 0.5em var(--error-color);
+    }
+}
+
+label:has(+ :is(input, textarea):required)::after {
+    content: " *";
+}

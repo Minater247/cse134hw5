@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <title>Articles</title>
+    <meta charset="utf-8">
+
+    <link rel="stylesheet" type="text/css" href="styles/notes.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="/index.html">Home</a>
+            <a href="/projects.html">Projects</a>
+            <a href="/notes.html">Articles</a>
+            <a href="/about.html">About</a>
+            <a href="/contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>My Articles</h1>
+
+        <hr>
+
+        <noscript>
+            <strong>Searching and filtering will not work without Javascript.</strong>
+            <p>However, you <i>can</i> still scroll through the articles!</p>
+        </noscript>
+
+        <form>
+            <input type="text">
+            <select>
+                <option>All Articles</option>
+                <option>Project Updates</option>
+                <option>Hardware Debugging</option>
+                <option>Software Debugging</option>
+            </select>
+            <input type="submit">
+        </form>
+
+        <project-card
+            title="Tags I Needed to Use For That Assignment"
+            href="/notes/tags.html"
+            image="/res/img/blender-terminal.png"
+            alt="A 3D render of the terminal prompt requesting input."
+            tagline="A set of tags I needed to use for a previous assignment, but couldn't find anywhere non-forced to use them."
+            preview="Since this isn't an actual article, and there is no body paragraph to preview, there is not much to put here. These tags are...">
+        </project-card>
+
+        <project-card
+            title="Rendering 3D Images for Websites"
+            href="/notes/placeholder.html"
+            image="/res/img/blender-x.png"
+            alt="A 3D render of the letter X."
+            tagline="Principles and paradigms of creating compelling images for use on the web."
+            preview="Not every image is made equal, and having a consistent visual style is important. By drafting a consistent, minimal style, you can make your website really pop. Take, for example...">
+        </project-card>
+
+        <project-card
+            title="Processor Architecture and Karanaugh Maps"
+            href="/notes/placeholder.html"
+            image="/res/img/blender-processor.png"
+            alt="A 3D render of the Z80 processor in its wide-pin configuration."
+            tagline="A brief overview of implementing boolean logic for common processor functions using Karanaugh Maps."
+            preview="If you've taken any computer architecture course, you're likely familiar with Karanaugh Maps - or K-Maps. But not everyone has access to such courses - so in this article I plan on getting you...">
+        </project-card>
+    </main>
+
+    <footer>
+        <h2>Nathan Reed</h2>
+        <nav>
+            <a href="/index.html">Home</a>
+            <a href="/projects.html">Projects</a>
+            <a href="/notes.html">Articles</a>
+            <a href="/about.html">About</a>
+            <a href="/contact.html">Contact</a>
+        </nav>
+        <hr>
+        <nav>
+            <a href="instagram.com">Instagram</a>
+            <a href="linkedin.com">Linkedin</a>
+        </nav>
+        <small>&copy; Nathan Reed, 2025</small>
+    </footer>
+
+    <template id="project-card-template">
+        <card-element>
+            <picture>
+                <source media="(orientation: portrait)">
+                <img>
+            </picture>
+            <h2><a></a></h2>
+            <b></b>
+            <p>
+                <span data-preview></span>
+                <i><a data-readmore-link> read more</a></i>
+            </p>
+        </card-element>
+    </template>
+    
+    <script src="/scripts/theme-toggle.js"></script>
+    <script src="/scripts/elems/card.js"></script>
+</body>
+
+</html>

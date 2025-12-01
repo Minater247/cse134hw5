@@ -1,0 +1,95 @@
+function init() {
+    if (customElements.get("project-card")) {
+        console.log("ProjectCard element already defined");
+        return;
+    }
+
+    const template = document.getElementById("project-card-template");
+    if (!template) {
+        console.log("Project card template not found");
+        return;
+    }
+
+    class ProjectCard extends HTMLElement {
+        static get observedAttributes() {
+            return [
+                "title",
+                "href",
+                "image",
+                "alt",
+                "tagline",
+                "preview",
+                "img-class",
+                "srcset"
+            ];
+        }
+
+        constructor() {
+            super();
+            this._rendered = false;
+        }
+
+        connectedCallback() {
+            if (!template || this._rendered) return;
+
+            // Clone template into the light DOM of this element
+            const content = template.content.cloneNode(true);
+            this.appendChild(content);
+            this._rendered = true;
+
+            this._update();
+        }
+
+        attributeChangedCallback() {
+            if (this._rendered) {
+                this._update();
+            }
+        }
+
+        _update() {
+            const root = this; // light DOM root
+
+            const card = root.querySelector("card-element");
+            if (!card) return;
+
+            const img = card.querySelector("img");
+            const source = card.querySelector("source");
+            const titleLink = card.querySelector("h2 a");
+            const taglineEl = card.querySelector("b");
+            const previewSpan = card.querySelector("[data-preview]");
+            const readMoreLink = card.querySelector("[data-readmore-link]");
+
+            const title = this.getAttribute("title") ?? "";
+            const href = this.getAttribute("href") ?? "#";
+            const image = this.getAttribute("image") ?? "";
+            const alt = this.getAttribute("alt") ?? "";
+            const tagline = this.getAttribute("tagline") ?? "";
+            const preview = this.getAttribute("preview") ?? "";
+            const imgClass = this.getAttribute("img-class") ?? "";
+            const srcset = this.getAttribute("srcset") ?? "";
+
+            titleLink.textContent = title;
+            titleLink.href = href;
+            readMoreLink.href = href;
+
+            source.media = "(orientation: portrait)";
+            source.srcset = srcset;
+
+            img.src = image;
+            img.alt = alt;
+            img.className = imgClass;
+
+            taglineEl.textContent = tagline;
+
+            previewSpan.textContent = preview;
+        }
+    }
+
+    customElements.define("project-card", ProjectCard);
+}
+
+if (document.readyState === "loading") {
+    window.addEventListener("DOMContentLoaded", init, { once: true });
+} else {
+    init();
+}

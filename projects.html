@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <title>Projects</title>
+    <meta charset="utf-8">
+
+    <link rel="stylesheet" type="text/css" href="styles/projects.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="/index.html">Home</a>
+            <a href="/projects.html">Projects</a>
+            <a href="/notes.html">Articles</a>
+            <a href="/about.html">About</a>
+            <a href="/contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>My Projects</h1>
+
+        <hr>
+
+        <noscript>
+            <strong>Searching and filtering will not work without Javascript.</strong>
+            <p>However, you <i>can</i> still scroll through the projects!</p>
+        </noscript>
+
+        <form>
+            <input type="text">
+            <select>
+                <option>All Projects</option>
+                <option>Low Level Projects</option>
+                <option>Retro Projects</option>
+                <option>Web Development Projects</option>
+            </select>
+            <input type="submit" value="Search">
+        </form>
+
+
+        <project-card
+            title="Friday Night Funkin' - Scratch Edition"
+            href="/projects/fnfse.html"
+            image="/res/img/blender-ddr.png"
+            img-class="cube-transition-4"
+            alt="A 3D render of an arrow from a rhythm game pointing up, with sharp edges."
+            tagline="A port of Friday Night Funkin to Scratch, made to be easy to work with and extremely moddable."
+            preview="If you were on the internet in 2020, you've probably heard of Friday ight Funkin'. It's a rhythm game, similar to Dance Dance Revolution or Osu Mania, but with the skill curve dialed way back. I always wanted a Scratch version of this game in High School but all the...">
+        </project-card>
+
+        <project-card
+            title="LLVM/Z80"
+            href="/projects/placeholder.html"
+            image="/res/img/blender-processor.png"
+            img-class="cube-transition-1"
+            alt="A 3D render of the Z80 processor in its wide-pin configuration."
+            tagline="A port of LLVM 22.1 to the Z80 line of processors."
+            preview="For a few years, I've been interested in working with Z80-based machines. I picked up a TRS-80 Model 4P, which has an 8MHZ Z80, and got ready to program - only to find out I'd be writing everything in assembly if I wanted any sort of efficient code. This was...">
+        </project-card>
+
+        <project-card
+            title="XanaduOS"
+            href="/projects/placeholder.html"
+            image="/res/img/blender-x.png"
+            img-class="cube-transition-2"
+            alt="A 3D render of the letter X."
+            tagline="My homebrew operating system for x86_64"
+            preview="I've always wanted to understand what I'm working on - and with computers, a lot of that is abstracted away by the operating system, by its very nature. Back in high school, I wanted to truly understand how the computer worked, and thus started the process of...">
+        </project-card>
+    </main>
+
+    <footer>
+        <h2>Nathan Reed</h2>
+        <nav>
+            <a href="/index.html">Home</a>
+            <a href="/projects.html">Projects</a>
+            <a href="/notes.html">Articles</a>
+            <a href="/about.html">About</a>
+            <a href="/contact.html">Contact</a>
+        </nav>
+        <hr>
+        <nav>
+            <a href="instagram.com">Instagram</a>
+            <a href="linkedin.com">Linkedin</a>
+        </nav>
+        <small>&copy; Nathan Reed, 2025</small>
+    </footer>
+
+    <template id="project-card-template">
+        <card-element>
+            <picture>
+                <source media="(orientation: portrait)">
+                <img>
+            </picture>
+            <h2><a></a></h2>
+            <b></b>
+            <p>
+                <span data-preview></span>
+                <i><a data-readmore-link> read more</a></i>
+            </p>
+        </card-element>
+    </template>
+    
+    <script src="/scripts/theme-toggle.js"></script>
+    <script src="/scripts/elems/card.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,319 @@
+:root {
+    --pad-x: 1.75rem;
+    --pad-y: 1.5rem;
+    --border-radius: 0.75rem;
+}
+
+:root,
+:root[data-theme="dark"] {
+    --border-color: #292934;
+    --bg-color: #111019;
+    --card-color: #14141f;
+    --card-color-hover: #1a1a28;
+    --card-color-border: #21212e;
+    --text-color: #ffffff;
+    --text-color-subtext: #cbcbce;
+    --link-color: #a3afdb;
+    --link-color-hover: #e19bd4;
+    --button-color-hover: #2d3239;
+    --button-color-border: #313240;
+    --button-colorhl-border: #6c6abe;
+    --button-colorhl-hover: #8980bf;
+    --error-color: #fa6d6d;
+    --info-color: #1f6feb;
+}
+
+:root[data-theme="light"] {
+    --bg-color: #eff1f5;
+    --card-color: #ffffff;
+    --card-color-hover: #f6f7fb;
+    --card-color-border: #dce0e8;
+    --border-color: #ccd0da;
+    --text-color: #4c4f69;
+    --text-color-subtext: #6c6f85;
+    --link-color: #1e66f5;
+    --link-color-hover: #04a5e5;
+    --button-color-border: #bcc0cc;
+    --button-color-hover: #dce0e8;
+    --button-colorhl-border: #7287fd;
+    --button-colorhl-hover: #7287fd;
+    --error-color: #d20f39;
+    --info-color: #1f6feb;
+}
+
+.card {
+    background-color: var(--card-color);
+    transition: background-color .25s ease;
+}
+
+.card:hover {
+    background-color: var(--card-color-hover);
+}
+
+
+
+* {
+    margin: 0;
+    padding: 0;
+    font-family: "Mona Sans", sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+}
+
+
+header {
+    display: flex;
+    justify-content: center;
+    position: relative;
+
+    background-color: var(--card-color);
+    border-bottom: 2px var(--border-color) solid;
+}
+
+.theme-switcher {
+    position: absolute;
+    right: var(--pad-x);
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+}
+
+.theme-switcher__checkbox {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.theme-switcher__track {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 3.25rem;
+    height: 1.75rem;
+    border-radius: 999px;
+    border: 2px solid var(--button-color-border);
+    background-color: var(--card-color);
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.theme-switcher__thumb {
+    position: absolute;
+    left: 0.25rem;
+    width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 50%;
+    background-color: var(--text-color);
+    transition: transform 0.25s ease, background-color 0.25s ease;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.theme-switcher__checkbox:checked + .theme-switcher__track {
+    border-color: var(--button-colorhl-border);
+    background-color: var(--card-color-hover);
+}
+
+.theme-switcher__checkbox:checked + .theme-switcher__track .theme-switcher__thumb {
+    transform: translateX(1.4rem);
+    background-color: var(--bg-color);
+}
+
+:root[data-theme="dark"] .theme-switcher__checkbox:checked + .theme-switcher__track .theme-switcher__thumb {
+    background-color: var(--text-color);
+}
+
+.theme-switcher__checkbox:focus-visible + .theme-switcher__track {
+    outline: 2px solid var(--button-colorhl-border);
+    outline-offset: 2px;
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+
+    gap: 1.25ch;
+
+    padding: calc(var(--pad-y) / 2) var(--pad-x);
+}
+
+header a {
+    display: block;
+    padding: calc(var(--pad-y) / 2) 1.25ch;
+
+    font-size: 1.5rem;
+    color: var(--text-color);
+    text-decoration: none;
+
+    border-radius: 0.5rem;
+
+    transition: background-color 0.25s ease;
+}
+
+header a:hover {
+    background-color: var(--button-color-hover);
+}
+
+
+
+section {
+    padding: var(--pad-y) calc(2 *var(--pad-x));
+}
+
+
+main {
+    color: var(--text-color);
+}
+
+
+.card {
+    border-radius: var(--border-radius);
+    background-color: var(--card-color);
+    border: 2px solid var(--card-color-border);
+    padding: var(--pad-y) var(--pad-x);
+}
+
+
+
+footer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+
+    color: var(--text-color);
+    text-align: center;
+    width: 50vw;
+    margin: auto;
+}
+
+footer a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 1.25rem;
+
+    background-color: var(--card-color);
+    border: 2px solid var(--card-color-border);
+
+    padding: calc(var(--pad-y) / 2) var(--pad-x);
+    border-radius: var(--border-radius);
+
+    transition: background-color 0.25s ease;
+}
+
+footer a:hover {
+    background-color: var(--button-color-hover);
+}
+
+footer nav {
+    display: flex;
+    justify-content: center;
+    gap: 2ch;
+}
+
+footer small {
+    font-size: 1rem;
+}
+
+footer hr {
+    display: none;
+}
+
+@media (max-width: 700px) {
+    header {
+        flex-direction: column;
+        align-items: center;
+        gap: calc(var(--pad-y) / 2);
+        padding: calc(var(--pad-y) / 2) var(--pad-x);
+    }
+
+    header nav {
+        padding: calc(var(--pad-y) / 2) 0;
+    }
+
+    .theme-switcher {
+        position: static;
+        transform: none;
+        align-self: flex-end;
+    }
+}
+
+@media (max-width: 1000px) {
+    footer nav {
+        flex-direction: column;
+    }
+
+    footer hr {
+        display: block;
+    }
+}
+
+
+
+
+card-element {
+    /* The only way to let the image float to the beginning of text for multiple
+       languages (l->r and r->l both) is to use flow-root with... */
+    display: flow-root;
+    margin: var(--pad-y) calc(2 * var(--pad-x));
+
+    border-radius: var(--border-radius);
+    background-color: var(--card-color);
+    border: 2px solid var(--card-color-border);
+    padding: var(--pad-y) var(--pad-x);
+}
+
+card-element picture {
+    /* ...a float of inline-start in a sub-element. Flexbox is used to style when
+       this is not appropriate, see below. */
+    float: inline-start;
+    margin: 0 .75rem .5rem 0;
+    max-width: calc(100% - .75rem);
+}
+
+card-element img {
+    border-radius: var(--border-radius);
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+card-element h2 {
+    font-size: 2rem;
+}
+
+card-element b {
+    font-size: 1.2rem;
+}
+
+card-element p {
+    font-size: 1.2rem;
+}
+
+card-element a {
+    text-decoration: none;
+    color: var(--link-color);
+    transition: color 0.25s ease;
+}
+
+card-element a:hover {
+    color: var(--link-color-hover);
+}
+
+@media (max-width: 1000px) {
+    /* FLEX USED HERE */
+    card-element {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1ch;
+    }
+
+    card-element picture {
+        float: none;
+    }
+}

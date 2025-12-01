@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <title>Contact Me</title>
+    <meta charset="utf-8">
+
+    <link rel="stylesheet" type="text/css" href="styles/contact.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="/index.html">Home</a>
+            <a href="/projects.html">Projects</a>
+            <a href="/notes.html">Articles</a>
+            <a href="/about.html">About</a>
+            <a href="/contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Contact Me</h1>
+
+        <hr>
+
+        <p>Have a question? Something you want to say, an improvement to an article, or even (just maybe) a job
+            opportunity?
+            Send me an email! I usually reply within a couple of days, as long as it's not exam season.
+        </p>
+
+        <form action="mailto:n2reed@ucsd.edu" method="post" enctype="text/plain">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" required autocomplete="name">
+            <br>
+
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required>
+            <br>
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message"></textarea>
+            <br>
+
+            <input type="submit" value="Send">
+        </form>
+    </main>
+
+    <footer>
+        <h2>Nathan Reed</h2>
+        <nav>
+            <a href="/index.html">Home</a>
+            <a href="/projects.html">Projects</a>
+            <a href="/notes.html">Articles</a>
+            <a href="/about.html">About</a>
+            <a href="/contact.html">Contact</a>
+        </nav>
+        <hr>
+        <nav>
+            <a href="instagram.com">Instagram</a>
+            <a href="linkedin.com">Linkedin</a>
+        </nav>
+        <small>&copy; Nathan Reed, 2025</small>
+    </footer>
+    
+    <script src="/scripts/theme-toggle.js"></script>
+</body>
+
+</html>
