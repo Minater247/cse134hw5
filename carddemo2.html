@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>&lt;project-card&gt; Local Storage Demo</title>
+        <meta charset="utf-8">
+
+        <link rel="stylesheet" type="text/css" href="styles/carddemo.css">
+        <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+    </head>
+
+    <body>
+        <header>
+            <nav>
+                <a href="/index.html">Home</a>
+                <a href="/projects.html">Projects</a>
+                <a href="/notes.html">Articles</a>
+                <a href="/about.html">About</a>
+                <a href="/contact.html">Contact</a>
+            </nav>
+        </header>
+
+        <main>
+            <h1><code>&lt;project-card&gt; CRUD Demo</code></h1>
+
+            <hr>
+
+            <section class="card-demo-controls">
+                <label class="card-demo-toggle">
+                    <input type="checkbox" id="mode-notes">
+                    <span data-mode-label>Showing projects</span>
+                </label>
+                <button type="button" id="load-storage">Reload Stored Cards</button>
+                <button type="button" id="reset-storage">Reset From Seed</button>
+            </section>
+
+            <section class="card-editor">
+                <h2>Add Card</h2>
+                <form id="card-create-form" class="card-form-grid" autocomplete="off">
+                    <label>
+                        <span>Title *</span>
+                        <input name="title" required maxlength="120" placeholder="Card title">
+                    </label>
+                    <label>
+                        <span>Link *</span>
+                        <input name="href" required placeholder="/projects/example.html">
+                    </label>
+                    <label>
+                        <span>Tagline</span>
+                        <input name="tagline" maxlength="160" placeholder="Short description">
+                    </label>
+                    <label>
+                        <span>Preview</span>
+                        <textarea name="preview" rows="3" placeholder="Longer preview text..."></textarea>
+                    </label>
+                    <label>
+                        <span>Image URL</span>
+                        <input name="image" placeholder="/res/img/example.png">
+                    </label>
+                    <label>
+                        <span>Alt Text</span>
+                        <input name="alt" maxlength="200" placeholder="Textual description of image">
+                    </label>
+                    <label>
+                        <span>Image Class</span>
+                        <input name="imgClass" placeholder="cube-transition-1">
+                    </label>
+                    <label>
+                        <span>Srcset</span>
+                        <input name="srcset" placeholder="/res/img/example-2x.png 2x">
+                    </label>
+                    <label>
+                        <span>Date</span>
+                        <input name="date" type="date">
+                    </label>
+                    <span class="card-form-actions">
+                        <button type="submit">Add Card</button>
+                        <button type="reset">Clear</button>
+                    </span>
+                </form>
+            </section>
+
+            <output>
+                <p data-status aria-live="polite"></p>
+            </output>
+
+            <section class="card-demo-grid" data-card-target></section>
+        </main>
+
+        <footer>
+            <h2>Nathan Reed</h2>
+            <nav>
+                <a href="/index.html">Home</a>
+                <a href="/projects.html">Projects</a>
+                <a href="/notes.html">Articles</a>
+                <a href="/about.html">About</a>
+                <a href="/contact.html">Contact</a>
+            </nav>
+            <hr>
+            <nav>
+                <a href="instagram.com">Instagram</a>
+                <a href="linkedin.com">Linkedin</a>
+            </nav>
+            <small>&copy; Nathan Reed, 2025</small>
+        </footer>
+
+        <template id="project-card-template">
+            <card-element>
+                <picture>
+                    <source media="(orientation: portrait)">
+                    <img>
+                </picture>
+                <h2><a></a></h2>
+                <time data-date hidden></time>
+                <b></b>
+                <p>
+                    <span data-preview></span>
+                    <i><a data-readmore-link> read more</a></i>
+                </p>
+            </card-element>
+        </template>
+    </body>
+
+    <script src="/scripts/theme-toggle.js"></script>
+    <script src="/scripts/konami.js" data-konami-target="/carddemo.html"></script>
+    <script src="/scripts/elems/card.js"></script>
+    <script src="/scripts/card-demo-local.js"></script>
+</html>

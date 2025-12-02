@@ -63,6 +63,135 @@ section {
     padding: 0;
 }
 
+.card-editor {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: var(--pad-y) calc(2 * var(--pad-x));
+}
+
+.card-form-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+}
+
+.card-form-grid label,
+.card-edit-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.95rem;
+    grid-column: span 1;
+}
+
+.card-edit-field.card-edit-field-wide {
+    grid-column: span 2;
+}
+
+.card-form-grid input,
+.card-form-grid textarea,
+.card-edit-field input,
+.card-edit-field textarea {
+    padding: 0.6rem 0.75rem;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--button-color-border);
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+.card-form-actions,
+.card-edit-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+    grid-column: 1 / -1;
+}
+
+.card-form-actions button,
+.card-edit-actions button,
+.card-demo-actions button {
+    padding: 0.6rem 1.1rem;
+    border-radius: var(--border-radius);
+    border: 2px solid var(--button-color-border);
+    background-color: var(--card-color);
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+.card-form-actions button:hover,
+.card-edit-actions button:hover,
+.card-demo-actions button:hover {
+    background-color: var(--button-color-hover);
+}
+
+.card-demo-grid {
+    padding: var(--pad-y) 0;
+}
+
+.card-demo-item {
+    display: block;
+}
+
+.card-demo-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin: 0 calc(2 * var(--pad-x)) var(--pad-y);
+}
+
+.card-edit-popover {
+    padding: 1.25rem;
+    background-color: var(--card-color);
+    border: 2px solid var(--button-color-border);
+    border-radius: var(--border-radius);
+    max-width: min(40rem, 92vw);
+    min-width: min(32rem, 92vw);
+    color: var(--text-color);
+    position: fixed;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    max-height: 90vh;
+    overflow: auto;
+}
+
+.card-edit-popover.open {
+    display: block;
+}
+
+.card-edit-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(14rem, 1fr));
+    gap: 1rem;
+}
+
+.card-edit-form textarea {
+    min-height: 6rem;
+}
+
+@media (max-width: 640px) {
+    .card-edit-popover {
+        min-width: auto;
+        inset: 5vh 1rem auto 1rem;
+        transform: none;
+    }
+
+    .card-edit-form {
+        grid-template-columns: 1fr;
+    }
+
+    .card-edit-field.card-edit-field-wide,
+    .card-edit-form textarea,
+    .card-edit-actions {
+        grid-column: 1;
+    }
+}
+
+.card-empty {
+    text-align: center;
+    font-style: italic;
+    padding: var(--pad-y);
+}
+
 
 @media (max-width: 1000px) {
     /* Not a navbar page but necessary to remove one on thin screens */
