@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <title>&lt;project-card&gt; Demo</title>
+        <meta charset="utf-8">
+
+        <link rel="stylesheet" type="text/css" href="styles/carddemo.css">
+
+        <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+    </head>
+
+    <body>
+        <header>
+            <nav>
+                <a href="/index.html">Home</a>
+                <a href="/projects.html">Projects</a>
+                <a href="/notes.html">Articles</a>
+                <a href="/about.html">About</a>
+                <a href="/contact.html">Contact</a>
+            </nav>
+        </header>
+
+        <main>
+            <h1><code>&lt;project-card&gt; Demo</code></h1>
+
+            <hr>
+
+            <section class="card-demo-controls">
+                <div class="card-demo-buttons">
+                    <button type="button" id="load-local">Load Local</button>
+                    <button type="button" id="load-remote">Load Remote</button>
+                </div>
+                <label class="card-demo-toggle">
+                    <input type="checkbox" id="load-notes">
+                    <span>Load Notes (default: Load Projects)</span>
+                </label>
+            </section>
+            <output>
+                <p data-status aria-live="polite"></p>
+            </output>
+
+            <section class="card-demo-grid" data-card-target></section>
+        </main>
+
+        <footer>
+            <h2>Nathan Reed</h2>
+            <nav>
+                <a href="/index.html">Home</a>
+                <a href="/projects.html">Projects</a>
+                <a href="/notes.html">Articles</a>
+                <a href="/about.html">About</a>
+                <a href="/contact.html">Contact</a>
+            </nav>
+            <hr>
+            <nav>
+                <a href="instagram.com">Instagram</a>
+                <a href="linkedin.com">Linkedin</a>
+            </nav>
+            <small>&copy; Nathan Reed, 2025</small>
+        </footer>
+
+        <template id="project-card-template">
+            <card-element>
+                <picture>
+                    <source media="(orientation: portrait)">
+                    <img>
+                </picture>
+                <h2><a></a></h2>
+                <time data-date hidden></time>
+                <b></b>
+                <p>
+                    <span data-preview></span>
+                    <i><a data-readmore-link> read more</a></i>
+                </p>
+            </card-element>
+        </template>
+    </body>
+    
+    <script src="/scripts/theme-toggle.js"></script>
+    <script src="/scripts/elems/card.js"></script>
+    <script src="/scripts/card-demo.js"></script>
+</html>

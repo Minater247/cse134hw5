@@ -1,0 +1,63 @@
+{
+  "projects": [
+    {
+      "title": "Friday Night Funkin' - Scratch Edition",
+      "href": "/projects/fnfse.html",
+      "image": "/res/img/blender-ddr.png",
+      "imgClass": "cube-transition-4",
+      "alt": "A 3D render of an arrow from a rhythm game pointing up, with sharp edges.",
+      "tagline": "A port of Friday Night Funkin to Scratch, made to be easy to work with and extremely moddable.",
+      "preview": "If you were on the internet in 2020, you've probably heard of Friday ight Funkin'. It's a rhythm game, similar to Dance Dance Revolution or Osu Mania, but with the skill curve dialed way back. I always wanted a Scratch version of this game in High School but all the...",
+      "date": "2020-11-21"
+    },
+    {
+      "title": "LLVM/Z80",
+      "href": "/projects/placeholder.html",
+      "image": "/res/img/blender-processor.png",
+      "imgClass": "cube-transition-1",
+      "alt": "A 3D render of the Z80 processor in its wide-pin configuration.",
+      "tagline": "A port of LLVM 22.1 to the Z80 line of processors.",
+      "preview": "For a few years, I've been interested in working with Z80-based machines. I picked up a TRS-80 Model 4P, which has an 8MHZ Z80, and got ready to program - only to find out I'd be writing everything in assembly if I wanted any sort of efficient code. This was...",
+      "date": "2024-02-12"
+    },
+    {
+      "title": "XanaduOS",
+      "href": "/projects/placeholder.html",
+      "image": "/res/img/blender-x.png",
+      "imgClass": "cube-transition-2",
+      "alt": "A 3D render of the letter X.",
+      "tagline": "My homebrew operating system for x86_64",
+      "preview": "I've always wanted to understand what I'm working on - and with computers, a lot of that is abstracted away by the operating system, by its very nature. Back in high school, I wanted to truly understand how the computer worked, and thus started the process of...",
+      "date": "2023-07-08"
+    }
+  ],
+  "notes": [
+    {
+      "title": "Tags I Needed to Use For That Assignment",
+      "href": "/notes/tags.html",
+      "image": "/res/img/blender-terminal.png",
+      "alt": "A 3D render of the terminal prompt requesting input.",
+      "tagline": "A set of tags I needed to use for a previous assignment, but couldn't find anywhere non-forced to use them.",
+      "preview": "Since this isn't an actual article, and there is no body paragraph to preview, there is not much to put here. These tags are...",
+      "date": "2024-05-01"
+    },
+    {
+      "title": "Rendering 3D Images for Websites",
+      "href": "/notes/placeholder.html",
+      "image": "/res/img/blender-x.png",
+      "alt": "A 3D render of the letter X.",
+      "tagline": "Principles and paradigms of creating compelling images for use on the web.",
+      "preview": "Not every image is made equal, and having a consistent visual style is important. By drafting a consistent, minimal style, you can make your website really pop. Take, for example...",
+      "date": "2024-09-15"
+    },
+    {
+      "title": "Processor Architecture and Karanaugh Maps",
+      "href": "/notes/placeholder.html",
+      "image": "/res/img/blender-processor.png",
+      "alt": "A 3D render of the Z80 processor in its wide-pin configuration.",
+      "tagline": "A brief overview of implementing boolean logic for common processor functions using Karanaugh Maps.",
+      "preview": "If you've taken any computer architecture course, you're likely familiar with Karanaugh Maps - or K-Maps. But not everyone has access to such courses - so in this article I plan on getting you...",
+      "date": "2022-12-02"
+    }
+  ]
+}
