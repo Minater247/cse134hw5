@@ -1,4 +1,7 @@
 (() => {
+    const scriptNode = document.currentScript;
+    const redirectTarget = scriptNode.dataset.konamiTarget;
+
     const konamiSequence = [
         "arrowup",
         "arrowup",
@@ -23,7 +26,7 @@
 
             if (position === konamiSequence.length) {
                 position = 0;
-                window.location.href = "/carddemo.html";
+                window.location.assign(redirectTarget);
             }
 
             return;
