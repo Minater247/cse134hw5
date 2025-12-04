@@ -14,7 +14,7 @@
 
 <body>
     <header>
-        <nav>
+        <nav aria-label="Primary navigation">
             <a href="/index.html">Home</a>
             <a href="/projects.html">Projects</a>
             <a href="/notes.html">Articles</a>
@@ -41,7 +41,7 @@
                 <option>Retro Projects</option>
                 <option>Web Development Projects</option>
             </select>
-            <input type="submit" value="Search">
+            <button type="submit">Search</button>
         </form>
 
 
@@ -81,7 +81,7 @@
 
     <footer>
         <h2>Nathan Reed</h2>
-        <nav>
+        <nav aria-label="Footer navigation">
             <a href="/index.html">Home</a>
             <a href="/projects.html">Projects</a>
             <a href="/notes.html">Articles</a>
@@ -89,7 +89,7 @@
             <a href="/contact.html">Contact</a>
         </nav>
         <hr>
-        <nav>
+        <nav aria-label="Social links">
             <a href="instagram.com">Instagram</a>
             <a href="linkedin.com">Linkedin</a>
         </nav>
@@ -99,10 +99,10 @@
     <template id="project-card-template">
         <card-element>
             <picture>
-                <source media="(orientation: portrait)">
-                <img>
+                <source media="(orientation: portrait)" srcset="/res/img/blender-cube.png">
+                <img src="/res/img/blender-cube.png" alt="" loading="lazy">
             </picture>
-            <h2><a></a></h2>
+            <h2><a href="#">Project Title</a></h2>
             <time data-date hidden></time>
             <b></b>
             <p>
@@ -111,7 +111,7 @@
             </p>
         </card-element>
     </template>
-    
+
     <script src="/scripts/theme-toggle.js"></script>
     <script src="/scripts/elems/card.js"></script>
 </body>

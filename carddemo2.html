@@ -11,7 +11,7 @@
 
     <body>
         <header>
-            <nav>
+            <nav aria-label="Primary navigation">
                 <a href="/index.html">Home</a>
                 <a href="/projects.html">Projects</a>
                 <a href="/notes.html">Articles</a>
@@ -39,15 +39,15 @@
                 <form id="card-create-form" class="card-form-grid" autocomplete="off">
                     <label>
                         <span>Title *</span>
-                        <input name="title" required maxlength="120" placeholder="Card title">
+                        <input name="title" type="text" required maxlength="120" placeholder="Card title">
                     </label>
                     <label>
                         <span>Link *</span>
-                        <input name="href" required placeholder="/projects/example.html">
+                        <input name="href" type="text" required placeholder="/projects/example.html">
                     </label>
                     <label>
                         <span>Tagline</span>
-                        <input name="tagline" maxlength="160" placeholder="Short description">
+                        <input name="tagline" type="text" maxlength="160" placeholder="Short description">
                     </label>
                     <label>
                         <span>Preview</span>
@@ -55,19 +55,19 @@
                     </label>
                     <label>
                         <span>Image URL</span>
-                        <input name="image" placeholder="/res/img/example.png">
+                        <input name="image" type="text" placeholder="/res/img/example.png">
                     </label>
                     <label>
                         <span>Alt Text</span>
-                        <input name="alt" maxlength="200" placeholder="Textual description of image">
+                        <input name="alt" type="text" maxlength="200" placeholder="Textual description of image">
                     </label>
                     <label>
                         <span>Image Class</span>
-                        <input name="imgClass" placeholder="cube-transition-1">
+                        <input name="imgClass" type="text" placeholder="cube-transition-1">
                     </label>
                     <label>
                         <span>Srcset</span>
-                        <input name="srcset" placeholder="/res/img/example-2x.png 2x">
+                        <input name="srcset" type="text" placeholder="/res/img/example-2x.png 2x">
                     </label>
                     <label>
                         <span>Date</span>
@@ -80,8 +80,8 @@
                 </form>
             </section>
 
-            <output>
-                <p data-status aria-live="polite"></p>
+            <output aria-live="polite">
+                <span data-status></span>
             </output>
 
             <section class="card-demo-grid" data-card-target></section>
@@ -89,7 +89,7 @@
 
         <footer>
             <h2>Nathan Reed</h2>
-            <nav>
+            <nav aria-label="Footer navigation">
                 <a href="/index.html">Home</a>
                 <a href="/projects.html">Projects</a>
                 <a href="/notes.html">Articles</a>
@@ -97,7 +97,7 @@
                 <a href="/contact.html">Contact</a>
             </nav>
             <hr>
-            <nav>
+            <nav aria-label="Social links">
                 <a href="instagram.com">Instagram</a>
                 <a href="linkedin.com">Linkedin</a>
             </nav>
@@ -107,10 +107,10 @@
         <template id="project-card-template">
             <card-element>
                 <picture>
-                    <source media="(orientation: portrait)">
-                    <img>
+                    <source media="(orientation: portrait)" srcset="/res/img/blender-cube.png">
+                    <img src="/res/img/blender-cube.png" alt="" loading="lazy">
                 </picture>
-                <h2><a></a></h2>
+                <h2><a href="#">Project Title</a></h2>
                 <time data-date hidden></time>
                 <b></b>
                 <p>
@@ -119,10 +119,10 @@
                 </p>
             </card-element>
         </template>
-    </body>
 
-    <script src="/scripts/theme-toggle.js"></script>
-    <script src="/scripts/konami.js" data-konami-target="/carddemo.html"></script>
-    <script src="/scripts/elems/card.js"></script>
-    <script src="/scripts/card-demo-local.js"></script>
+        <script src="/scripts/theme-toggle.js"></script>
+        <script src="/scripts/konami.js" data-konami-target="/carddemo.html"></script>
+        <script src="/scripts/elems/card.js"></script>
+        <script src="/scripts/card-demo-local.js"></script>
+    </body>
 </html>

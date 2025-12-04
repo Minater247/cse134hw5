@@ -13,7 +13,7 @@
 
     <body>
         <header>
-            <nav>
+            <nav aria-label="Primary navigation">
                 <a href="/index.html">Home</a>
                 <a href="/projects.html">Projects</a>
                 <a href="/notes.html">Articles</a>
@@ -37,8 +37,8 @@
                     <span>Load Notes (default: Load Projects)</span>
                 </label>
             </section>
-            <output>
-                <p data-status aria-live="polite"></p>
+            <output aria-live="polite">
+                <span data-status></span>
             </output>
 
             <section class="card-demo-grid" data-card-target></section>
@@ -46,7 +46,7 @@
 
         <footer>
             <h2>Nathan Reed</h2>
-            <nav>
+            <nav aria-label="Footer navigation">
                 <a href="/index.html">Home</a>
                 <a href="/projects.html">Projects</a>
                 <a href="/notes.html">Articles</a>
@@ -54,7 +54,7 @@
                 <a href="/contact.html">Contact</a>
             </nav>
             <hr>
-            <nav>
+            <nav aria-label="Social links">
                 <a href="instagram.com">Instagram</a>
                 <a href="linkedin.com">Linkedin</a>
             </nav>
@@ -64,10 +64,10 @@
         <template id="project-card-template">
             <card-element>
                 <picture>
-                    <source media="(orientation: portrait)">
-                    <img>
+                    <source media="(orientation: portrait)" srcset="/res/img/blender-cube.png">
+                    <img src="/res/img/blender-cube.png" alt="" loading="lazy">
                 </picture>
-                <h2><a></a></h2>
+                <h2><a href="#">Project Title</a></h2>
                 <time data-date hidden></time>
                 <b></b>
                 <p>
@@ -76,10 +76,10 @@
                 </p>
             </card-element>
         </template>
+
+        <script src="/scripts/theme-toggle.js"></script>
+        <script src="/scripts/konami.js" data-konami-target="/carddemo2.html"></script>
+        <script src="/scripts/elems/card.js"></script>
+        <script src="/scripts/card-demo.js"></script>
     </body>
-    
-    <script src="/scripts/theme-toggle.js"></script>
-    <script src="/scripts/konami.js" data-konami-target="/carddemo2.html"></script>
-    <script src="/scripts/elems/card.js"></script>
-    <script src="/scripts/card-demo.js"></script>
 </html>

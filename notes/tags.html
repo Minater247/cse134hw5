@@ -21,7 +21,7 @@
 
 <body>
     <header>
-        <nav>
+        <nav aria-label="Primary navigation">
             <a href="/index.html">Home</a>
             <a href="/projects.html">Projects</a>
             <a href="/notes.html">Articles</a>
@@ -68,7 +68,7 @@
             <p>Hello. I am a dialog. You can close me. I'm probabily covering some text, but I can't start closed and
                 open without Javascript.</p>
             <form method="dialog">
-                <button>OK</button>
+                <button type="submit">OK</button>
             </form>
         </dialog>
         <p>This also uses the button tag without any Javascript, which is cool!</p>
@@ -92,6 +92,9 @@
 
                 <input type="radio" id="bar" name="favdiag">
                 <label for="bar">Bar Chart</label>
+                <br>
+
+                <button type="submit">Submit</button>
             </fieldset>
         </form>
 
@@ -152,7 +155,7 @@
 
     <footer>
         <h2>Nathan Reed</h2>
-        <nav>
+        <nav aria-label="Footer navigation">
             <a href="/index.html">Home</a>
             <a href="/projects.html">Projects</a>
             <a href="/notes.html">Articles</a>
@@ -160,7 +163,7 @@
             <a href="/contact.html">Contact</a>
         </nav>
         <hr>
-        <nav>
+        <nav aria-label="Social links">
             <a href="instagram.com">Instagram</a>
             <a href="linkedin.com">Linkedin</a>
         </nav>
@@ -177,7 +180,7 @@
         }
         customElements.define('hello-world', HelloWorld)
     </script>
-    
+
     <script src="/scripts/theme-toggle.js"></script>
 </body>
 

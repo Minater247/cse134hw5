@@ -10,7 +10,7 @@
 
 <body>
     <header>
-        <nav>
+        <nav aria-label="Primary navigation">
             <a href="/index.html">Home</a>
             <a href="/projects.html">Projects</a>
             <a href="/notes.html">Articles</a>
@@ -27,7 +27,7 @@
         <!-- A lot you can do with 11 lines :) -->
         <!-- logic: https://lodev.org/cgtutor/plasma.html -->
         <h2>Canvas</h2>
-        <canvas id=c></canvas>
+        <canvas id="c"></canvas>
         <script>
             let c = document.querySelector('#c'), g = c.getContext('2d'), W = 96, H = 40, t = 0, S = " .:-=+*#%@"
             let cw = 8, ch = 12; c.width = W * cw; c.height = H * ch; g.font = ch + "px monospace"; g.textBaseline = "top"
@@ -79,7 +79,7 @@
 
     <footer>
         <h2>Nathan Reed</h2>
-        <nav>
+        <nav aria-label="Footer navigation">
             <a href="/index.html">Home</a>
             <a href="/projects.html">Projects</a>
             <a href="/notes.html">Articles</a>
@@ -87,13 +87,13 @@
             <a href="/contact.html">Contact</a>
         </nav>
         <hr>
-        <nav>
+        <nav aria-label="Social links">
             <a href="instagram.com">Instagram</a>
             <a href="linkedin.com">Linkedin</a>
         </nav>
         <small>&copy; Nathan Reed, 2025</small>
     </footer>
-    
+
     <script src="/scripts/theme-toggle.js"></script>
 </body>
 
