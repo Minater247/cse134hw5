@@ -28,6 +28,8 @@ function init() {
         constructor() {
             super();
             this._rendered = false;
+            ProjectCard._nextId = (ProjectCard._nextId ?? 0) + 1;
+            this._titleId = `project-card-title-${ProjectCard._nextId}`;
         }
 
         connectedCallback() {
@@ -53,8 +55,11 @@ function init() {
             const card = root.querySelector("card-element");
             if (!card) return;
 
+            card.setAttribute("role", "article");
+
             const img = card.querySelector("img");
             const source = card.querySelector("source");
+            const titleHeading = card.querySelector("h2");
             const titleLink = card.querySelector("h2 a");
             const taglineEl = card.querySelector("b");
             const previewSpan = card.querySelector("[data-preview]");
@@ -71,6 +76,10 @@ function init() {
             const srcset = this.getAttribute("srcset") ?? "";
             const dateAttr = this.getAttribute("date") ?? "";
 
+            if (titleHeading) {
+                titleHeading.id = this._titleId;
+            }
+
             titleLink.textContent = title;
             titleLink.href = href;
             readMoreLink.href = href;
@@ -85,6 +94,17 @@ function init() {
             taglineEl.textContent = tagline;
 
             previewSpan.textContent = preview;
+
+            if (titleHeading?.id) {
+                card.setAttribute("aria-labelledby", titleHeading.id);
+                card.removeAttribute("aria-label");
+            } else if (title || tagline) {
+                card.setAttribute("aria-label", title || tagline);
+                card.removeAttribute("aria-labelledby");
+            } else {
+                card.removeAttribute("aria-labelledby");
+                card.removeAttribute("aria-label");
+            }
 
             if (dateAttr) {
                 const parsedDate = new Date(dateAttr);
