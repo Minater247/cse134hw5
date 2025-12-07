@@ -6,6 +6,10 @@
         notes: "carddemo-notes"
     };
     const SEED_URL = "/res/cards.json";
+    const JSONBIN_URL = "https://api.jsonbin.io/v3/b/6934fa1fd0ea881f4017eb9c";
+
+    // Only because this is a temp demo without any attached billing/rate limit. Otherwise, bad bad bad practice.
+    const JSONBIN_API_KEY = "$2a$10$R51zxgY1/xFZy9QXPsgsme.IQoF8K6SAgHXWUonEMTZg7CTTnvzI6";
     const ATTRIBUTE_MAP = {
         title: "title",
         href: "href",
@@ -30,39 +34,83 @@
     ];
 
     let currentMode = "projects";
+    let storageMode = "local";
+    let localStorageAvailable = true;
     let popoverCounter = 0;
+    let remoteCache = null;
 
     document.addEventListener("DOMContentLoaded", () => {
         const container = document.querySelector("[data-card-target]");
         const statusNode = document.querySelector("[data-status]");
         const modeToggle = document.getElementById("mode-notes");
-        const modeLabel = document.querySelector("[data-mode-label]");
+        const storageToggle = document.getElementById("mode-remote");
         const addForm = document.getElementById("card-create-form");
         const reloadButton = document.getElementById("load-storage");
         const resetButton = document.getElementById("reset-storage");
 
-        if (!container || !addForm || !modeToggle || !modeLabel || !reloadButton || !resetButton) {
+        if (!container || !statusNode || !modeToggle || !storageToggle || !addForm || !reloadButton || !resetButton) {
             console.warn("Card demo bootstrap aborted: missing required elements.");
             return;
         }
 
-        if (!ensureStorageAvailable(statusNode)) {
-            return;
-        }
+        const init = async () => {
+            storageMode = storageToggle.checked ? "remote" : "local";
+            localStorageAvailable = ensureStorageAvailable(statusNode);
+            if (!localStorageAvailable && storageMode === "local") {
+                storageMode = "remote";
+                storageToggle.checked = true;
+                storageToggle.disabled = true;
+                showStatus(statusNode, "localStorage unavailable; switched to remote JSONBin.");
+            }
 
-        seedFromJson(statusNode).finally(() => {
-            renderAll();
+            if (localStorageAvailable) {
+                try {
+                    await seedLocalFromJson(false);
+                } catch (error) {
+                    console.warn("local seed skipped", error);
+                }
+            }
+
+            await renderAll({ container, statusNode, forceRemote: storageMode === "remote" });
+        };
+
+        init().catch((error) => {
+            console.error("Card demo initialization failed", error);
+            showStatus(statusNode, "Unable to initialize cards.", true);
         });
 
-        modeToggle.addEventListener("change", () => {
+        modeToggle.addEventListener("change", async () => {
             currentMode = modeToggle.checked ? "notes" : "projects";
-            updateModeLabel(modeLabel);
-            renderAll();
-            const statusMessage = currentMode === "notes" ? "Switched to notes." : "Switched to projects.";
-            showStatus(statusNode, statusMessage);
+            try {
+                await renderAll({ container, statusNode });
+                showStatus(statusNode, `Showing ${currentMode}.`);
+            } catch (error) {
+                console.error("Mode switch failed", error);
+                showStatus(statusNode, "Unable to switch mode.", true);
+            }
         });
 
-        addForm.addEventListener("submit", (event) => {
+        storageToggle.addEventListener("change", async () => {
+            const nextMode = storageToggle.checked ? "remote" : "local";
+            if (nextMode === "local" && !localStorageAvailable) {
+                storageToggle.checked = true;
+                showStatus(statusNode, "localStorage unavailable on this browser.", true);
+                return;
+            }
+
+            storageMode = nextMode;
+
+            try {
+                await renderAll({ container, statusNode, forceRemote: storageMode === "remote" });
+                const msg = storageMode === "remote" ? "Using remote JSONBin." : "Using localStorage.";
+                showStatus(statusNode, msg);
+            } catch (error) {
+                console.error("Storage switch failed", error);
+                showStatus(statusNode, "Unable to switch storage mode.", true);
+            }
+        });
+
+        addForm.addEventListener("submit", async (event) => {
             event.preventDefault();
             const formData = new FormData(addForm);
             const record = formDataToRecord(formData);
@@ -72,87 +120,73 @@
                 return;
             }
 
-            const list = loadCollection(currentMode);
-            list.push(record);
-            storeCollection(currentMode, list);
-            addForm.reset();
-            renderAll();
-            showStatus(statusNode, `Added ${record.title} to ${currentMode}.`);
+            try {
+                const list = await loadCollection(currentMode);
+                list.push(record);
+                await storeCollection(currentMode, list);
+                addForm.reset();
+                await renderAll({ container, statusNode });
+                showStatus(statusNode, `Added ${record.title}.`);
+            } catch (error) {
+                console.error("Add failed", error);
+                showStatus(statusNode, "Unable to add card.", true);
+            }
         });
 
         addForm.addEventListener("reset", () => {
             showStatus(statusNode, "Add form cleared.");
         });
 
-        reloadButton.addEventListener("click", () => {
-            renderAll();
-            showStatus(statusNode, `Reloaded ${currentMode} from localStorage.`);
+        reloadButton.addEventListener("click", async () => {
+            try {
+                await renderAll({ container, statusNode, forceRemote: storageMode === "remote" });
+                const source = storageMode === "remote" ? "remote" : "local";
+                showStatus(statusNode, `Reloaded ${currentMode} from ${source} storage.`);
+            } catch (error) {
+                console.error("Reload failed", error);
+                showStatus(statusNode, "Unable to reload cards.", true);
+            }
         });
 
         resetButton.addEventListener("click", async () => {
             try {
-                await seedFromJson(statusNode, true);
-                renderAll();
-                showStatus(statusNode, "localStorage reset from seed data.");
+                if (storageMode === "remote") {
+                    await seedRemoteFromJson();
+                } else {
+                    await seedLocalFromJson(true);
+                }
+                await renderAll({ container, statusNode, forceRemote: storageMode === "remote" });
+                const target = storageMode === "remote" ? "remote JSONBin" : "localStorage";
+                showStatus(statusNode, `${target} reset from seed data.`);
             } catch (error) {
                 console.error("Reset failed", error);
-                showStatus(statusNode, "Unable to reset from seed data.", true);
+                showStatus(statusNode, "Unable to reset storage.", true);
             }
         });
-
-        function renderAll() {
-            const list = loadCollection(currentMode);
-            updateModeLabel(modeLabel);
-            renderCards(container, list, statusNode);
-        }
     });
 
-    function ensureStorageAvailable(statusNode) {
-        try {
-            const testKey = "carddemo-test";
-            window.localStorage.setItem(testKey, "1");
-            window.localStorage.removeItem(testKey);
-            return true;
-        } catch (error) {
-            console.warn("localStorage unavailable", error);
-            showStatus(statusNode, "localStorage disabled or not available.", true);
-            return false;
-        }
-    }
-
-    async function seedFromJson(statusNode, force) {
-        const existingProjects = window.localStorage.getItem(STORAGE_KEYS.projects);
-        const existingNotes = window.localStorage.getItem(STORAGE_KEYS.notes);
-
-        if (!force && existingProjects && existingNotes) {
+    async function renderAll(context = getLiveContext()) {
+        const { container, statusNode, forceRemote = false } = context ?? {};
+        if (!container) {
             return;
         }
 
-        try {
-            const response = await fetch(SEED_URL, { cache: "no-store" });
-            if (!response.ok) {
-                throw new Error(`Seed request failed with status ${response.status}`);
-            }
-
-            const payload = await response.json();
-            const projects = Array.isArray(payload?.projects) ? payload.projects : [];
-            const notes = Array.isArray(payload?.notes) ? payload.notes : [];
-
-            if (projects.length > 0 || force || !existingProjects) {
-                window.localStorage.setItem(STORAGE_KEYS.projects, JSON.stringify(projects));
-            }
-
-            if (notes.length > 0 || force || !existingNotes) {
-                window.localStorage.setItem(STORAGE_KEYS.notes, JSON.stringify(notes));
-            }
-        } catch (error) {
-            console.error("Seed failed", error);
-            showStatus(statusNode, "Seed data could not be loaded.", true);
-            throw error;
-        }
+        const list = await loadCollection(currentMode, { forceRemote });
+        renderCards(container, list, statusNode);
     }
 
-    function loadCollection(mode) {
+    async function loadCollection(mode, options = {}) {
+        if (storageMode === "remote") {
+            const root = await fetchRemoteRoot(options.forceRemote);
+            const key = mode === "notes" ? "notes" : "projects";
+            const list = root[key];
+            return Array.isArray(list) ? list.slice() : [];
+        }
+
+        if (!localStorageAvailable) {
+            return [];
+        }
+
         const key = STORAGE_KEYS[mode] ?? STORAGE_KEYS.projects;
         const raw = window.localStorage.getItem(key);
         if (!raw) {
@@ -168,9 +202,68 @@
         }
     }
 
-    function storeCollection(mode, list) {
+    async function storeCollection(mode, list) {
+        if (storageMode === "remote") {
+            await saveRemoteCollection(mode, list);
+            return;
+        }
+
+        if (!localStorageAvailable) {
+            throw new Error("localStorage unavailable");
+        }
+
         const key = STORAGE_KEYS[mode] ?? STORAGE_KEYS.projects;
         window.localStorage.setItem(key, JSON.stringify(list));
+    }
+
+    async function saveRemoteCollection(mode, list) {
+        const root = await fetchRemoteRoot(false);
+        const key = mode === "notes" ? "notes" : "projects";
+        root[key] = Array.isArray(list) ? list.slice() : [];
+        await putRemoteRoot(root);
+    }
+
+    async function seedLocalFromJson(force) {
+        if (!localStorageAvailable) {
+            return;
+        }
+
+        const existingProjects = window.localStorage.getItem(STORAGE_KEYS.projects);
+        const existingNotes = window.localStorage.getItem(STORAGE_KEYS.notes);
+
+        if (!force && existingProjects && existingNotes) {
+            return;
+        }
+
+        const { projects, notes } = await fetchSeedPayload();
+
+        if (projects.length > 0 || force || !existingProjects) {
+            window.localStorage.setItem(STORAGE_KEYS.projects, JSON.stringify(projects));
+        }
+
+        if (notes.length > 0 || force || !existingNotes) {
+            window.localStorage.setItem(STORAGE_KEYS.notes, JSON.stringify(notes));
+        }
+    }
+
+    async function seedRemoteFromJson() {
+        const payload = await fetchSeedPayload();
+        await putRemoteRoot({
+            projects: payload.projects,
+            notes: payload.notes
+        });
+    }
+
+    async function fetchSeedPayload() {
+        const response = await fetch(SEED_URL, { cache: "no-store" });
+        if (!response.ok) {
+            throw new Error(`Seed request failed with status ${response.status}`);
+        }
+
+        const payload = await response.json();
+        const projects = Array.isArray(payload?.projects) ? payload.projects : [];
+        const notes = Array.isArray(payload?.notes) ? payload.notes : [];
+        return { projects, notes };
     }
 
     function renderCards(container, list, statusNode) {
@@ -204,11 +297,11 @@
             const editButton = document.createElement("button");
             editButton.type = "button";
             editButton.className = "card-edit-button";
-            const popoverId = `card-edit-${currentMode}-${popoverCounter++}`;
+            const popoverId = `card-edit-${storageMode}-${currentMode}-${popoverCounter++}`;
             editButton.setAttribute("popovertarget", popoverId);
             editButton.textContent = "Edit";
 
-            const popover = createEditPopover(popoverId, index, cardData, statusNode, container);
+            const popover = createEditPopover(popoverId, index, cardData, statusNode);
             if (typeof popover.showPopover !== "function") {
                 editButton.addEventListener("click", () => {
                     popover.classList.add("open");
@@ -219,8 +312,13 @@
             deleteButton.type = "button";
             deleteButton.className = "card-delete-button";
             deleteButton.textContent = "Delete";
-            deleteButton.addEventListener("click", () => {
-                handleDelete(index, statusNode, container);
+            deleteButton.addEventListener("click", async () => {
+                try {
+                    await handleDelete(index, statusNode);
+                } catch (error) {
+                    console.error("Delete failed", error);
+                    showStatus(statusNode, "Unable to delete card.", true);
+                }
             });
 
             actionRow.append(editButton, deleteButton);
@@ -243,7 +341,7 @@
         });
     }
 
-    function createEditPopover(popoverId, index, cardData, statusNode, container) {
+    function createEditPopover(popoverId, index, cardData, statusNode) {
         const popover = document.createElement("div");
         popover.id = popoverId;
         popover.className = "card-edit-popover";
@@ -300,9 +398,8 @@
         actions.append(saveButton, cancelButton);
         form.append(actions);
 
-        form.addEventListener("submit", (event) => {
+        form.addEventListener("submit", async (event) => {
             event.preventDefault();
-            const indexValue = Number(form.dataset.index);
             const formData = new FormData(form);
             const record = formDataToRecord(formData);
 
@@ -311,17 +408,15 @@
                 return;
             }
 
-            const list = loadCollection(currentMode);
-            if (!list[indexValue]) {
-                showStatus(statusNode, "Card not found.", true);
-                return;
+            try {
+                await updateCard(index, record);
+                await renderAll(getLiveContext(statusNode));
+                showStatus(statusNode, `Updated ${record.title}.`);
+                hidePopover(popover);
+            } catch (error) {
+                console.error("Update failed", error);
+                showStatus(statusNode, "Unable to update card.", true);
             }
-
-            list[indexValue] = record;
-            storeCollection(currentMode, list);
-            renderCards(container, list, statusNode);
-            showStatus(statusNode, `Updated ${record.title}.`);
-            hidePopover(popover);
         });
 
         form.addEventListener("reset", (event) => {
@@ -333,16 +428,26 @@
         return popover;
     }
 
-    function handleDelete(index, statusNode, container) {
-        const list = loadCollection(currentMode);
+    async function updateCard(index, record) {
+        const list = await loadCollection(currentMode);
+        if (!list[index]) {
+            throw new Error("Card not found");
+        }
+
+        list[index] = record;
+        await storeCollection(currentMode, list);
+    }
+
+    async function handleDelete(index, statusNode) {
+        const list = await loadCollection(currentMode);
         if (!list[index]) {
             showStatus(statusNode, "Card not found.", true);
             return;
         }
 
         const [removed] = list.splice(index, 1);
-        storeCollection(currentMode, list);
-        renderCards(container, list, statusNode);
+        await storeCollection(currentMode, list);
+        await renderAll(getLiveContext(statusNode));
         showStatus(statusNode, `Deleted ${removed?.title ?? "card"}.`);
     }
 
@@ -365,14 +470,6 @@
         }
     }
 
-    function updateModeLabel(node) {
-        if (!node) {
-            return;
-        }
-
-        node.textContent = currentMode === "notes" ? "Showing notes" : "Showing projects";
-    }
-
     function showStatus(node, message, isError) {
         if (!node) {
             return;
@@ -380,5 +477,75 @@
 
         node.textContent = message;
         node.dataset.state = isError ? "error" : "ok";
+    }
+
+    function ensureStorageAvailable(statusNode) {
+        try {
+            const testKey = "carddemo-test";
+            window.localStorage.setItem(testKey, "1");
+            window.localStorage.removeItem(testKey);
+            return true;
+        } catch (error) {
+            console.warn("localStorage unavailable", error);
+            showStatus(statusNode, "localStorage disabled or not available.", true);
+            return false;
+        }
+    }
+
+    async function fetchRemoteRoot(forceRefresh) {
+        if (!forceRefresh && remoteCache) {
+            return remoteCache;
+        }
+
+        const response = await fetch(`${JSONBIN_URL}/latest`, {
+            method: "GET",
+            cache: "no-store",
+            headers: JSONBIN_API_KEY ? { "X-Master-Key": JSONBIN_API_KEY } : {}
+        });
+
+        if (!response.ok) {
+            throw new Error(`Remote request failed with status ${response.status}`);
+        }
+
+        const payload = await response.json();
+        remoteCache = normalizeRemoteRecord(payload.record ?? payload.data ?? payload);
+        return remoteCache;
+    }
+
+    async function putRemoteRoot(root) {
+        const response = await fetch(JSONBIN_URL, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+                "X-Master-Key": JSONBIN_API_KEY,
+                "X-Bin-Versioning": "false"
+            },
+            body: JSON.stringify({
+                projects: Array.isArray(root?.projects) ? root.projects : [],
+                notes: Array.isArray(root?.notes) ? root.notes : []
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error(`Remote update failed with status ${response.status}`);
+        }
+
+        const payload = await response.json().catch(() => root);
+        remoteCache = normalizeRemoteRecord(payload.record ?? payload);
+    }
+
+    function normalizeRemoteRecord(record) {
+        const safe = record && typeof record === "object" ? record : {};
+        return {
+            projects: Array.isArray(safe.projects) ? safe.projects.slice() : [],
+            notes: Array.isArray(safe.notes) ? safe.notes.slice() : []
+        };
+    }
+
+    function getLiveContext(statusNode) {
+        return {
+            container: document.querySelector("[data-card-target]"),
+            statusNode: statusNode ?? document.querySelector("[data-status]")
+        };
     }
 })();

@@ -28,10 +28,16 @@
             <section class="card-demo-controls">
                 <label class="card-demo-toggle">
                     <input type="checkbox" id="mode-notes">
-                    <span data-mode-label>Showing projects</span>
+                    <span>Show articles (default projects)</span>
                 </label>
-                <button type="button" id="load-storage">Reload Stored Cards</button>
-                <button type="button" id="reset-storage">Reset From Seed</button>
+                <label class="card-demo-toggle">
+                    <input type="checkbox" id="mode-remote">
+                    <span>Use remote (default localStorage)</span>
+                </label>
+                <div class="card-demo-buttons">
+                    <button type="button" id="load-storage">Reload Stored Cards</button>
+                    <button type="button" id="reset-storage">Reset From Seed</button>
+                </div>
             </section>
 
             <section class="card-editor">

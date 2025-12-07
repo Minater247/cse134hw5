@@ -125,11 +125,19 @@ section {
 }
 
 .card-demo-grid {
-    padding: var(--pad-y) 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: calc(1.5 * var(--pad-y)) calc(1.5 * var(--pad-x));
+    align-items: stretch;
 }
 
 .card-demo-item {
     display: block;
+    height: 100%;
+}
+
+article {
+    margin: 0;
 }
 
 .card-demo-actions {
